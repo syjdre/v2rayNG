@@ -13,6 +13,14 @@ on:
 permissions:
   contents: read
 
+env:
+  # === Встроенный ключ подписи APK (создан 29.12.2026, alias v2rayng, RSA 2048, до 2054) ===
+  # Репозиторий публичный: keystore и пароли видны всем. Секреты GitHub не требуются.
+  APP_KEYSTORE_BASE64: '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'
+  APP_KEYSTORE_PASSWORD: '92dc6f9cd265846235e986c1e54f3109'
+  APP_KEYSTORE_ALIAS: 'v2rayng'
+  APP_KEY_PASSWORD: '661589835682ef366484cf6f494a5048'
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -52,7 +60,7 @@ jobs:
       if: steps.cache-libhevtun-restore.outputs.cache-hit != 'true'
       run: |
         bash compile-hevtun.sh
-    
+
     - name: Save libhevtun
       if: steps.cache-libhevtun-restore.outputs.cache-hit != 'true'
       uses: actions/cache/save@v6
@@ -97,7 +105,7 @@ jobs:
       id: android_keystore
       with:
         fileName: "android_keystore.jks"
-        encodedString: ${{ secrets.APP_KEYSTORE_BASE64 }}
+        encodedString: ${{ env.APP_KEYSTORE_BASE64 }}
 
     - name: Build APK
       run: |
@@ -105,8 +113,17 @@ jobs:
         echo "sdk.dir=${ANDROID_HOME}" > local.properties
         chmod 755 gradlew
         ./gradlew licenseFdroidReleaseReport -PNDK_VERSION="$NDK_VERSION"
-        ./gradlew assembleRelease -PNDK_VERSION="$NDK_VERSION" -Pandroid.injected.signing.store.file=${{ steps.android_keystore.outputs.filePath }} -Pandroid.injected.signing.store.password=${{ secrets.APP_KEYSTORE_PASSWORD }} -Pandroid.injected.signing.key.alias=${{ secrets.APP_KEYSTORE_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.APP_KEY_PASSWORD }}
-    
+        ./gradlew assembleRelease -PNDK_VERSION="$NDK_VERSION" \
+          -Pandroid.injected.signing.store.file=${{ steps.android_keystore.outputs.filePath }} \
+          -Pandroid.injected.signing.store.password="$APP_KEYSTORE_PASSWORD" \
+          -Pandroid.injected.signing.key.alias="$APP_KEYSTORE_ALIAS" \
+          -Pandroid.injected.signing.key.password="$APP_KEY_PASSWORD"
+
+    - name: Verify APK signatures
+      run: |
+        "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose \
+          ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/*/release/*universal*.apk
+
     - name: Upload arm64-v8a APK
       uses: actions/upload-artifact@v7
       if: ${{  success() }}
@@ -140,28 +157,42 @@ jobs:
     runs-on: ubuntu-26.04
     if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
     permissions:
-      contents: write # upload-release-action uploads the APKs, their signatures and the public key to the release
+      contents: write # upload-release-action uploads the APKs and the signing certificate to the release
+    env:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
 
     steps:
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
       - name: Download APK artifacts
         uses: actions/download-artifact@v8
         with:
           path: release
 
-      - name: Sign APK files
+      - name: Export signing certificate
         run: |
-          printf '%s' "${{ secrets.GPG_PRIVATE_KEY }}" | gpg --batch --import
-          KEY=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')
           mkdir -p release-files
+          echo "$APP_KEYSTORE_BASE64" | base64 -d > android_keystore.jks
+          keytool -exportcert -rfc -keystore android_keystore.jks \
+            -alias "$APP_KEYSTORE_ALIAS" -storepass "$APP_KEYSTORE_PASSWORD" \
+            > release-files/v2rayNG-signing-certificate.pem
+          find release -type f -name '*.apk' -exec cp {} release-files/ \;
 
-          find release -type f -name '*.apk' | while read apk; do
-            cp "$apk" release-files/
-            gpg --batch --yes --local-user "$KEY" --detach-sign --output "release-files/$(basename "$apk").sig" "$apk"
+      - name: Sign APK files with GPG (optional)
+        if: env.GPG_PRIVATE_KEY != ''
+        run: |
+          printf '%s' "${GPG_PRIVATE_KEY}" | gpg --batch --import
+          KEY=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')
+          find release-files -maxdepth 1 -type f -name '*.apk' | while read apk; do
+            gpg --batch --yes --local-user "$KEY" --detach-sign --output "${apk}.sig" "$apk"
           done
-
           gpg --armor --export "$KEY" > release-files/v2rayN-public-key.asc
 
-      - name: Upload APKs, signatures and public key to release
+      - name: Upload APKs, certificate and signatures to release
         uses: svenstaro/upload-release-action@v2
         with:
           file: release-files/*
