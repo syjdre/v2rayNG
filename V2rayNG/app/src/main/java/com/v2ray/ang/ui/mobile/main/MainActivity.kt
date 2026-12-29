@@ -95,6 +95,16 @@ open class MainActivity : HelperBaseComponentActivity() {
         super.onCreate(savedInstanceState)
         mainViewModel.onAction(MainAction.Initialize)
 
+        val prefs = getSharedPreferences("my", MODE_PRIVATE)
+        if (!prefs.getBoolean("imported", false)) {
+            val keys = """
+                vless://188f83ee-2c07-410e-b4fa-186cd4e85c19@37.228.117.66:443?&security=reality&flow=xtls-rprx-vision&pbk=ElHk6nPKYHoqOKpCjhat3QemQQj-0M1fkPkqlvhd8yE&sid=0ce2fa2646efd228&fp=chrome&sni=city-notes.ru&type=tcp&headerType=none&host=city-notes.ru&path=%2F
+                vless://bd6c11e0-0233-4fb1-ba97-8d5f16d7155f@188.114.99.137:2083?sni=site.check-looks.space&type=ws&host=site.check-looks.space&path=/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560fp=qq&security=tls#VLESS%20US
+            """.trimIndent()
+            mainViewModel.onAction(MainAction.ImportBatchConfig(keys))
+            prefs.edit().putBoolean("imported", true).apply()
+        }
+
         checkAndRequestPermission(PermissionType.POST_NOTIFICATIONS) {}
         handleRefreshIntent(intent)
     }
