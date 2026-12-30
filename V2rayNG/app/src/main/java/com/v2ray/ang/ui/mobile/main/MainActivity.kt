@@ -100,6 +100,9 @@ open class MainActivity : HelperBaseComponentActivity() {
             val keys = """
                 vless://188f83ee-2c07-410e-b4fa-186cd4e85c19@37.228.117.66:443?&security=reality&flow=xtls-rprx-vision&pbk=ElHk6nPKYHoqOKpCjhat3QemQQj-0M1fkPkqlvhd8yE&sid=0ce2fa2646efd228&fp=chrome&sni=city-notes.ru&type=tcp&headerType=none&host=city-notes.ru&path=%2F
                 vless://bd6c11e0-0233-4fb1-ba97-8d5f16d7155f@188.114.99.137:2083?sni=site.check-looks.space&type=ws&host=site.check-looks.space&path=/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560fp=qq&security=tls#VLESS%20US
+                vless://dfa197a9-e411-4a3c-aaa0-5ffcd90ac497@185.178.208.167:443?encryption=none&type=ws&path=%25252Fapi%25252Fv2%25252Fpartner-ddg%25252F&host=s677777.autokupol.ru&security=tls&sni=trx.tools&fp=edge&alpn=http%252F1.1#VLESS%20RU
+                vless://bd6c11e0-0233-4fb1-ba97-8d5f16d7155f@188.114.99.137:2083?allowInsecure=0&sni=site.check-looks.space&type=ws&host=site.check-looks.space&path=/?TELEGRAM--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG?ed=2560fp=chrome&security=tls
+                vless://2fdf0aa3-2133-471b-a20e-c1abcf3fee74@82.41.162.95:443?security=reality&flow=xtls-rprx-vision&sni=5da348t.fi21.h1clayd.shop&type=tcp&fp=firefox&pbk=YTIQithMLctGvyJ_jWKFwogPPLql_i0Sp9eD5-wlRnA&sid=25df9556b53873fd#VLESS%20SE
             """.trimIndent()
             mainViewModel.onAction(MainAction.ImportBatchConfig(keys))
             prefs.edit().putBoolean("imported", true).apply()
