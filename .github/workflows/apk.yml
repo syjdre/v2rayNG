@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
       - uses: subosito/flutter-action@v2
         if: hashFiles('pubspec.yaml') != ''
         with:
@@ -30,7 +32,22 @@ jobs:
       - name: Build
         run: |
           export JAVA_HOME=$JAVA_HOME_17_X64
-          if [ -f pubspec.yaml ]; then
+          if [ -d V2rayNG ] && [ -f compile-hevtun.sh ]; then
+            export JAVA_HOME=$JAVA_HOME_21_X64
+            export NDK_HOME=$ANDROID_NDK_LATEST_HOME
+            bash compile-hevtun.sh
+            mkdir -p V2rayNG/app/libs V2rayNG/app/src/main/assets
+            cp -r libs/* V2rayNG/app/libs/
+            SHA=$(git rev-parse HEAD:AndroidLibXrayLite)
+            TAG=$(git ls-remote --tags https://github.com/2dust/AndroidLibXrayLite | grep "^$SHA" | head -n 1 | sed 's#.*refs/tags/##; s#\^{}##' || true)
+            BASE=https://github.com/2dust/AndroidLibXrayLite/releases
+            if [ -n "$TAG" ]; then URL=$BASE/download/$TAG/libv2ray.aar; else URL=$BASE/latest/download/libv2ray.aar; fi
+            curl -fL -o V2rayNG/app/libs/libv2ray.aar "$URL"
+            for f in geoip.dat geosite.dat; do
+              curl -fL -o V2rayNG/app/src/main/assets/$f https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/$f
+            done
+            cd V2rayNG && chmod +x gradlew && ./gradlew assembleDebug
+          elif [ -f pubspec.yaml ]; then
             [ -d android ] || flutter create --platforms=android .
             flutter pub get
             flutter build apk --debug
@@ -68,6 +85,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          APK=$(find "$GITHUB_WORKSPACE" /tmp/app -name '*.apk' ! -name '*androidTest*' 2>/dev/null | head -n 1)
+          LIST=$(find "$GITHUB_WORKSPACE" /tmp/app -name '*.apk' ! -name '*androidTest*' 2>/dev/null || true)
+          APK=$(echo "$LIST" | grep -E 'arm64|universal' | head -n 1 || true)
+          [ -n "$APK" ] || APK=$(echo "$LIST" | head -n 1)
           cp "$APK" /tmp/app.apk
           gh release create "build-$GITHUB_RUN_NUMBER" /tmp/app.apk --title "Build $GITHUB_RUN_NUMBER" --notes "$GITHUB_SHA"
