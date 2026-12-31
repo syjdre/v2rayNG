@@ -1,0 +1,73 @@
+name: Build APK
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        if: hashFiles('pubspec.yaml') != ''
+        with:
+          channel: stable
+      - name: Signing key
+        run: |
+          KEY=.github/debug.keystore
+          if [ ! -f $KEY ]; then
+            keytool -genkeypair -keystore $KEY -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+            git config user.name apk-builder
+            git config user.email apk-builder@users.noreply.github.com
+            git add -f $KEY
+            git commit -m "Add APK signing key"
+            git push
+          fi
+          mkdir -p ~/.android
+          cp $KEY ~/.android/debug.keystore
+      - name: Build
+        run: |
+          export JAVA_HOME=$JAVA_HOME_17_X64
+          if [ -f pubspec.yaml ]; then
+            [ -d android ] || flutter create --platforms=android .
+            flutter pub get
+            flutter build apk --debug
+          elif [ -f gradlew ]; then
+            chmod +x gradlew
+            ./gradlew assembleDebug
+          elif [ -f settings.gradle ] || [ -f settings.gradle.kts ]; then
+            gradle assembleDebug
+          elif [ -f package.json ] && grep -q '"@capacitor/core"' package.json; then
+            export JAVA_HOME=$JAVA_HOME_21_X64
+            npm install
+            npm run build --if-present
+            [ -d android ] || npx cap add android
+            npx cap sync android
+            cd android && chmod +x gradlew && ./gradlew assembleDebug
+          elif [ -f package.json ] && grep -qE '"(react-native|expo)"' package.json; then
+            npm install
+            [ -d android ] || npx expo prebuild -p android
+            cd android && chmod +x gradlew && ./gradlew assembleRelease
+          elif [ -f index.html ]; then
+            mkdir -p /tmp/app/www
+            rsync -a --exclude .git --exclude .github ./ /tmp/app/www/
+            cd /tmp/app
+            npm init -y
+            npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+            ID=com.apkbuilder.a$(echo "$GITHUB_REPOSITORY" | md5sum | cut -c1-10)
+            npx cap init "${GITHUB_REPOSITORY#*/}" $ID --web-dir www
+            npx cap add android
+            cd android && ./gradlew assembleDebug
+          else
+            echo "Project type not recognized"
+            exit 1
+          fi
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK=$(find "$GITHUB_WORKSPACE" /tmp/app -name '*.apk' ! -name '*androidTest*' 2>/dev/null | head -n 1)
+          cp "$APK" /tmp/app.apk
+          gh release create "build-$GITHUB_RUN_NUMBER" /tmp/app.apk --title "Build $GITHUB_RUN_NUMBER" --notes "$GITHUB_SHA"
